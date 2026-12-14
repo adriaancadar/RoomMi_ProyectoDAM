@@ -1,0 +1,815 @@
+﻿<Window x:Class="RoomMi.Vista.Dialogos.PermisosRoles"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RoomMi.Vista.Dialogos"
+        xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+        xmlns:mat="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Background="#202124"
+        Icon="/Recursos/Iconos/Logo-RoomMi.png"
+        WindowStyle="None" AllowsTransparency="True"
+        WindowState="Maximized"
+        Title="PermisosRoles" Height="900" Width="1300">
+
+    <Window.Resources>
+        <Style TargetType="Button" x:Key="MenuButton">
+        </Style>
+
+        <!-- Estilos de esta ventana -->
+        <Style TargetType="ScrollBar" BasedOn="{StaticResource MaterialDesignScrollBarMinimal}"/>
+        <Style TargetType="Border" x:Key="Panel">
+            <Setter Property="Background" Value="#28313B"/>
+            <Setter Property="BorderBrush" Value="#3B455D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="18"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="TituloPanel">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,0,0,14"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="Cabecera">
+            <Setter Property="Foreground" Value="#858FA8"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="TextoFila">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="TextoSuave">
+            <Setter Property="Foreground" Value="#94A3B8"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="TextoBarra">
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style TargetType="Border" x:Key="Etiqueta">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Button" x:Key="BotonAccion" BasedOn="{StaticResource MaterialDesignFlatButton}">
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
+        </Style>
+        <Style TargetType="Button" x:Key="BotonFiltro" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+            <Setter Property="Background" Value="#1E252E"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="BorderBrush" Value="#3B455D"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Margin" Value="0,0,6,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="mat:ButtonAssist.CornerRadius" Value="15"/>
+        </Style>
+        <Style TargetType="CheckBox" x:Key="CasillaPermiso" BasedOn="{StaticResource MaterialDesignCheckBox}">
+            <Setter Property="Foreground" Value="#E2E8F0"/>
+            <Setter Property="Background" Value="#C52233"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Height" Value="25"/>
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <Grid DockPanel.Dock="Left" Width="250" Background="#28313B">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0">
+                <StackPanel Orientation="Horizontal" Margin="10,10,0,0">
+                    <Image Source="/Recursos/Iconos/Logo-RoomMi.png" Height="50"/>
+                    <TextBlock Text="RoomMi" FontSize="30"
+                               Foreground="White" FontWeight="Bold"
+                               Margin="5,15,0,16"/>
+                </StackPanel>
+
+                <Separator/>
+
+            </StackPanel>
+
+            <StackPanel Grid.Row="1">
+
+                <!-- Boton Dashboard -->
+                <Button Background="Transparent" Height="50" Margin="10,10,10,10" BorderBrush="Transparent" HorizontalContentAlignment="Left" Click="btnDashboard_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Recursos/Iconos/iconoDashboard2.png" Height="25" Stretch="Uniform" />
+                        <TextBlock Margin="10,0,0,0" Text="Dashboard" Foreground="White" VerticalAlignment="Center" FontSize="18" />
+                    </StackPanel>
+                </Button>
+
+                <!-- Boton Validar -->
+                <Button Background="Transparent" Height="50" Margin="10,0,10,10" BorderBrush="Transparent" HorizontalContentAlignment="Left" Click="btnValidarOfertas_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Recursos/Iconos/iconoValidarOfertas2.png" Height="25" Stretch="Uniform" />
+                        <TextBlock Margin="10,0,0,0" Text="Validar Ofertas" Foreground="White" VerticalAlignment="Center" FontSize="18" />
+                    </StackPanel>
+                </Button>
+
+                <!-- Boton Reservas -->
+                <Button Background="Transparent" Height="50" Margin="10,0,10,10" BorderBrush="Transparent" HorizontalContentAlignment="Left" Click="btnGestionReservas_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Recursos/Iconos/iconoGestionReservas2.png" Height="25" Stretch="Uniform" />
+                        <TextBlock Margin="10,0,0,0" Text="Gestión de Reservas" Foreground="White" VerticalAlignment="Center" FontSize="18" />
+                    </StackPanel>
+                </Button>
+
+                <!-- Boton Usuarios -->
+                <Button Background="Transparent" Height="50" Margin="10,0,10,10" BorderBrush="Transparent" HorizontalContentAlignment="Left" Click="btnGestionUsuarios_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Recursos/Iconos/iconoGestionUsuarios2.png" Height="25" Stretch="Uniform" />
+                        <TextBlock Margin="10,0,0,0" Text="Gestión de Usuarios" Foreground="White" VerticalAlignment="Center" FontSize="18" />
+                    </StackPanel>
+                </Button>
+
+                <!-- Boton Permisos -->
+                <Button Background="#C52233" Height="50" Margin="10,0,10,10" BorderBrush="Transparent" HorizontalContentAlignment="Left"
+                        mat:ButtonAssist.CornerRadius="8">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="/Recursos/Iconos/iconoPermisosRoles2.png" Height="25" Stretch="Uniform" />
+                        <TextBlock Margin="10,0,0,0" Text="Permisos y Roles" Foreground="White" FontWeight="Bold" VerticalAlignment="Center" FontSize="17" />
+                    </StackPanel>
+                </Button>
+
+                <Separator />
+
+            </StackPanel>
+
+            <!-- Boton Administrador -->
+            <Button Background="Transparent" Height="50" Grid.Row="2" BorderBrush="Transparent" VerticalAlignment="Bottom" Margin="0,0,0,20">
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/Recursos/Iconos/iconoLogin2.png" Height="25" Stretch="Uniform" />
+                    <TextBlock Margin="10,0,0,0" Foreground="White" VerticalAlignment="Center" FontSize="18" x:Name="tbNombreUsuario" Text="Administrador" />
+                    <Button Background="Transparent" Height="30" BorderBrush="Transparent" VerticalAlignment="Bottom">
+                        <Image Source="/Recursos/Iconos/iconoLogOut2.png" Margin="10,0,0,0" Height="25" Stretch="Uniform"  />
+                    </Button>
+                </StackPanel>
+            </Button>
+
+
+        </Grid>
+
+        <Grid DockPanel.Dock="Top" Height="100" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Título de la ventana -->
+            <TextBlock Text="Permisos y Roles"
+                       Grid.Column="0"
+                       FontSize="35" 
+                       FontWeight="Bold"
+                       Margin="20,20,0,0" 
+                       Foreground="White" />
+
+            <!-- Boton de la derecha de Notificaciones -->
+            <Button Grid.Column="3" 
+                    Background="Transparent"
+                    HorizontalAlignment="Right"
+                    BorderBrush="Transparent"
+                    Height="50"
+                    Width="55"
+                    x:Name="btnNotificaciones"
+                    Margin="0,20,10,0">
+
+                <Grid>
+
+                    <!-- Campana -->
+                    <Image Source="/Recursos/Iconos/iconoCampana (1).png"
+                           Width="24"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+
+                    <!-- Número de notificaciones -->
+                    <Border Background="#C52233"
+                            Width="18"
+                            Height="18"
+                            CornerRadius="10"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Top"
+                            Margin="0,0,4,0">
+
+                        <TextBlock Text="7"
+                                   Foreground="White"
+                                   FontSize="10"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Border>
+
+                </Grid>
+
+
+                <Button.ContextMenu>
+                    <ContextMenu Width="340"
+                                 Background="#1A1A24"
+                                 Foreground="White"
+                                 Padding="0">
+
+                        <MenuItem IsEnabled="False">
+                            <MenuItem.Header>
+                                <TextBlock Text="NOTIFICACIONES"
+                                           FontSize="15"
+                                           FontWeight="Bold"
+                                           Foreground="White"
+                                           Margin="5"/>
+                            </MenuItem.Header>
+                        </MenuItem>
+
+                        <Separator/>
+
+                        <MenuItem IsEnabled="False">
+                            <MenuItem.Header>
+                                <TextBlock Text="●  Nueva solicitud de reserva"
+                                               Foreground="#38BDF8"
+                                               FontWeight="Bold"
+                                               FontSize="13"/>
+                            </MenuItem.Header>
+                        </MenuItem>
+
+                        <Separator/>
+
+                        <MenuItem IsEnabled="False">
+                            <MenuItem.Header>
+                                <TextBlock Text="✓  Reserva confirmada"
+                                               Foreground="White"
+                                               FontWeight="Bold"
+                                               FontSize="13"/>
+                            </MenuItem.Header>
+                        </MenuItem>
+
+                        <Separator/>
+
+                        <MenuItem IsEnabled="False">
+                            <MenuItem.Header>
+                                <TextBlock Text="●  Nuevo mensaje"
+                                               Foreground="#38BDF8"
+                                               FontWeight="Bold"
+                                               FontSize="13"/>
+                            </MenuItem.Header>
+                        </MenuItem>
+
+                        <Separator/>
+
+                        <MenuItem IsEnabled="False">
+                            <MenuItem.Header>
+                                <TextBlock Text="!   Reserva pendiente"
+                                               Foreground="White"
+                                               FontWeight="Bold"
+                                               FontSize="13"/>
+                            </MenuItem.Header>
+                        </MenuItem>
+
+                        <Separator/>
+
+                        <MenuItem IsEnabled="False">
+                            <MenuItem.Header>
+                                <TextBlock Text="✓  Habitación publicada"
+                                               Foreground="White"
+                                               FontWeight="Bold"
+                                               FontSize="13"/>
+                            </MenuItem.Header>
+                        </MenuItem>
+
+                        <Separator/>
+
+                        <MenuItem IsEnabled="False">
+                            <MenuItem.Header>
+                                <TextBlock Text="Ver todas las notificaciones"
+                                           Foreground="#38BDF8"
+                                           FontWeight="SemiBold"
+                                           HorizontalAlignment="Center"
+                                           Margin="5"/>
+                            </MenuItem.Header>
+                        </MenuItem>
+
+                    </ContextMenu>
+                </Button.ContextMenu>
+
+            </Button>
+
+            <!-- Boton minimizar -->
+            <Button Grid.Column="5" 
+                    Style="{StaticResource MenuButton}"
+                    x:Name="btnMinimize" Click="btnMinimize_Click"
+                    Background="Transparent"
+                    HorizontalAlignment="Right"
+                    BorderBrush="Transparent"
+                    Height="25"
+                    Width="25"
+                    Margin="0,20,10,0">
+
+                <Image Source="/Recursos/Iconos/minimizar.png" Width="14" Height="20" />
+
+            </Button>
+
+            <!-- Boton maximizar -->
+            <Button Grid.Column="6" 
+                    Style="{StaticResource MenuButton}"
+                    x:Name="btnMaximize" Click="btnMaximize_Click"
+                    Background="Transparent"
+                    HorizontalAlignment="Right"
+                    BorderBrush="Transparent"
+                    Height="25"
+                    Width="25"
+                    Margin="0,20,10,0">
+
+                <Image Source="/Recursos/Iconos/maximizar.png" Width="14"/>
+
+            </Button>
+
+            <!-- Boton cerrar -->
+            <Button Grid.Column="7" 
+                    Style="{StaticResource MenuButton}"
+                    Background="Transparent"
+                    x:Name="btnClose" Click="btnClose_Click"
+                    HorizontalAlignment="Right"
+                    BorderBrush="Transparent"
+                    Height="25"
+                    Width="25"
+                    Margin="0,20,10,0">
+
+                <Image Source="/Recursos/Iconos/cerrar.png" Width="14" Height="15" />
+
+            </Button>
+
+        </Grid>
+
+        <Grid>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Las 4 tarjetas -->
+            <UniformGrid Grid.Row="0" Columns="4" Margin="5,0,5,15">
+
+                <!-- Tarjeta: Roles -->
+                <Border BorderBrush="#2B4257" BorderThickness="1" CornerRadius="12" Margin="10" Padding="18,14" Height="105">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#1A2B3C" Offset="0.0"/>
+                            <GradientStop Color="#181D26" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="50" Height="50" CornerRadius="25" Background="#22384D" Margin="0,0,16,0">
+                            <mat:PackIcon Kind="AccountGroup" Width="24" Height="24" Foreground="#38BDF8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="txtRolesTotales" Text="15" Foreground="White" FontSize="26" FontWeight="Bold"/>
+                            <TextBlock Text="Roles" Foreground="#94A3B8" FontSize="13" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Tarjeta: Permisos -->
+                <Border BorderBrush="#26473B" BorderThickness="1" CornerRadius="12" Margin="10" Padding="18,14" Height="105">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#162E26" Offset="0.0"/>
+                            <GradientStop Color="#181D26" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="50" Height="50" CornerRadius="25" Background="#2E4F41" Margin="0,0,16,0">
+                            <mat:PackIcon Kind="Key" Width="24" Height="24" Foreground="#4ADE80" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="txtPermisosTotales" Text="15" Foreground="White" FontSize="26" FontWeight="Bold"/>
+                            <TextBlock Text="Permisos" Foreground="#94A3B8" FontSize="13" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Tarjeta: Roles con permisos -->
+                <Border BorderBrush="#52323A" BorderThickness="1" CornerRadius="12" Margin="10" Padding="18,14" Height="105">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#382026" Offset="0.0"/>
+                            <GradientStop Color="#181D26" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="50" Height="50" CornerRadius="25" Background="#4A3238" Margin="0,0,16,0">
+                            <mat:PackIcon Kind="ShieldAccount" Width="24" Height="24" Foreground="#E86A5A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="txtRolesConPermisos" Text="7" Foreground="White" FontSize="26" FontWeight="Bold"/>
+                            <TextBlock Text="Roles con permisos" Foreground="#94A3B8" FontSize="13" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Tarjeta: Roles sin permisos -->
+                <Border BorderBrush="#523E28" BorderThickness="1" CornerRadius="12" Margin="10" Padding="18,14" Height="105">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#36281A" Offset="0.0"/>
+                            <GradientStop Color="#181D26" Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="50" Height="50" CornerRadius="25" Background="#473724" Margin="0,0,16,0">
+                            <mat:PackIcon Kind="Alert" Width="24" Height="24" Foreground="#F5A623" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="txtRolesSinPermisos" Text="8" Foreground="White" FontSize="26" FontWeight="Bold"/>
+                            <TextBlock Text="Roles sin permisos" Foreground="#94A3B8" FontSize="13" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+            </UniformGrid>
+
+            <Grid Grid.Row="1" Margin="15,0,15,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="6.8*"/>
+                    <ColumnDefinition Width="3.2*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ================= BLOQUE IZQUIERDO: LISTADO ================= -->
+                <Border Grid.Column="0" Style="{StaticResource Panel}" Margin="0,0,15,0" Padding="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- 1. TÍTULO -->
+                        <TextBlock Grid.Row="0" Text="LISTADO DE ROLES" Style="{StaticResource TituloPanel}" FontSize="17"/>
+
+                        <!-- 2. BUSCADOR, FILTROS Y BOTÓN PRINCIPAL -->
+                        <Grid Grid.Row="1" Margin="0,0,0,18">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="190"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Background="#1E252E" BorderBrush="#3B455D" BorderThickness="1" CornerRadius="8" Height="36" Padding="10,0">
+                                <Grid VerticalAlignment="Center">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <mat:PackIcon Kind="Magnify" Foreground="#858FA8" Width="17" Height="17" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBox x:Name="txtBuscarRol"
+                                             Grid.Column="1"
+                                             Background="Transparent"
+                                             BorderThickness="0"
+                                             Foreground="White"
+                                             CaretBrush="White"
+                                             FontSize="12"
+                                             VerticalContentAlignment="Center"
+                                             mat:HintAssist.Hint="Buscar por rol..."
+                                             mat:HintAssist.Foreground="#858FA8"/>
+                                </Grid>
+                            </Border>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0">
+                                <Button x:Name="btnFiltroTodos" Content="Todos" Style="{StaticResource BotonFiltro}" Background="#3B455D" Foreground="White"/>
+                                <Button x:Name="btnFiltroConPermisos" Content="Con permisos" Style="{StaticResource BotonFiltro}"/>
+                                <Button x:Name="btnFiltroSinPermisos" Content="Sin permisos" Style="{StaticResource BotonFiltro}"/>
+                            </StackPanel>
+
+                            <Button x:Name="btnNuevoRol" Grid.Column="2" Background="#C52233" BorderBrush="Transparent" BorderThickness="1" Foreground="White"
+                                    Height="36" Padding="14,0" mat:ButtonAssist.CornerRadius="8" Cursor="Hand">
+                                <StackPanel Orientation="Horizontal">
+                                    <mat:PackIcon Kind="Plus" Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Nuevo rol" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+
+                        <!-- 3. CABECERAS DE LA TABLA -->
+                        <Grid Grid.Row="2" Margin="12,0,12,8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="1.1*"/>
+                                <ColumnDefinition Width="2.2*"/>
+                                <ColumnDefinition Width="0.8*"/>
+                                <ColumnDefinition Width="0.8*"/>
+                                <ColumnDefinition Width="1.2*"/>
+                                <ColumnDefinition Width="0.8*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="ROL" Style="{StaticResource Cabecera}"/>
+                            <TextBlock Grid.Column="1" Text="DESCRIPCIÓN" Style="{StaticResource Cabecera}"/>
+                            <TextBlock Grid.Column="2" Text="USUARIOS" Style="{StaticResource Cabecera}"/>
+                            <TextBlock Grid.Column="3" Text="PERMISOS" Style="{StaticResource Cabecera}"/>
+                            <TextBlock Grid.Column="4" Text="ESTADO" Style="{StaticResource Cabecera}"/>
+                            <TextBlock Grid.Column="5" Text="ACCIONES" Style="{StaticResource Cabecera}" HorizontalAlignment="Center"/>
+                        </Grid>
+
+                        <Border Grid.Row="3" Height="1" Background="#3B455D" Margin="0,0,0,6"/>
+
+                        <!-- 4. FILAS (datos de ejemplo) -->
+                        <ScrollViewer Grid.Row="4" VerticalScrollBarVisibility="Auto">
+                            <StackPanel VerticalAlignment="Top">
+
+                            <!-- Fila seleccionada -->
+                            <Border Background="#2F3846" BorderBrush="#D96B60" BorderThickness="1.5" CornerRadius="8" Margin="0,2">
+                                <Grid Height="54" Margin="10,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.1*"/>
+                                        <ColumnDefinition Width="2.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="ADMIN" Style="{StaticResource TextoFila}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="1" Text="Administrador del sistema" Style="{StaticResource TextoFila}" Foreground="#E2E8F0"/>
+                                    <TextBlock Grid.Column="2" Text="1" Style="{StaticResource TextoFila}"/>
+                                    <TextBlock Grid.Column="3" Text="4" Style="{StaticResource TextoFila}"/>
+                                    <Border Grid.Column="4" Background="#2E4F41" Style="{StaticResource Etiqueta}">
+                                        <TextBlock Text="ASIGNADOS" Foreground="#4ADE80" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Editar rol"><mat:PackIcon Kind="PencilOutline" Width="16" Height="16"/></Button>
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Eliminar rol"><mat:PackIcon Kind="TrashCanOutline" Width="16" Height="16"/></Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Border BorderBrush="#3B455D" BorderThickness="0,0,0,1">
+                                <Grid Height="54" Margin="12,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.1*"/>
+                                        <ColumnDefinition Width="2.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="PROPIETARIO" Style="{StaticResource TextoFila}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="1" Text="Propietario de inmuebles" Style="{StaticResource TextoFila}" Foreground="#E2E8F0"/>
+                                    <TextBlock Grid.Column="2" Text="5" Style="{StaticResource TextoFila}"/>
+                                    <TextBlock Grid.Column="3" Text="4" Style="{StaticResource TextoFila}"/>
+                                    <Border Grid.Column="4" Background="#2E4F41" Style="{StaticResource Etiqueta}">
+                                        <TextBlock Text="ASIGNADOS" Foreground="#4ADE80" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Editar rol"><mat:PackIcon Kind="PencilOutline" Width="16" Height="16"/></Button>
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Eliminar rol"><mat:PackIcon Kind="TrashCanOutline" Width="16" Height="16"/></Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Border BorderBrush="#3B455D" BorderThickness="0,0,0,1">
+                                <Grid Height="54" Margin="12,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.1*"/>
+                                        <ColumnDefinition Width="2.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="INQUILINO" Style="{StaticResource TextoFila}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="1" Text="Inquilino o usuario buscador" Style="{StaticResource TextoFila}" Foreground="#E2E8F0"/>
+                                    <TextBlock Grid.Column="2" Text="6" Style="{StaticResource TextoFila}"/>
+                                    <TextBlock Grid.Column="3" Text="2" Style="{StaticResource TextoFila}"/>
+                                    <Border Grid.Column="4" Background="#2E4F41" Style="{StaticResource Etiqueta}">
+                                        <TextBlock Text="ASIGNADOS" Foreground="#4ADE80" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Editar rol"><mat:PackIcon Kind="PencilOutline" Width="16" Height="16"/></Button>
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Eliminar rol"><mat:PackIcon Kind="TrashCanOutline" Width="16" Height="16"/></Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Border BorderBrush="#3B455D" BorderThickness="0,0,0,1">
+                                <Grid Height="54" Margin="12,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.1*"/>
+                                        <ColumnDefinition Width="2.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="GESTION" Style="{StaticResource TextoFila}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="1" Text="Gestor de reservas e incidencias" Style="{StaticResource TextoFila}" Foreground="#E2E8F0"/>
+                                    <TextBlock Grid.Column="2" Text="1" Style="{StaticResource TextoFila}"/>
+                                    <TextBlock Grid.Column="3" Text="2" Style="{StaticResource TextoFila}"/>
+                                    <Border Grid.Column="4" Background="#2E4F41" Style="{StaticResource Etiqueta}">
+                                        <TextBlock Text="ASIGNADOS" Foreground="#4ADE80" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Editar rol"><mat:PackIcon Kind="PencilOutline" Width="16" Height="16"/></Button>
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Eliminar rol"><mat:PackIcon Kind="TrashCanOutline" Width="16" Height="16"/></Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Border BorderBrush="#3B455D" BorderThickness="0,0,0,1">
+                                <Grid Height="54" Margin="12,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.1*"/>
+                                        <ColumnDefinition Width="2.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="SOPORTE" Style="{StaticResource TextoFila}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="1" Text="Atención al cliente y soporte técnico" Style="{StaticResource TextoFila}" Foreground="#E2E8F0"/>
+                                    <TextBlock Grid.Column="2" Text="1" Style="{StaticResource TextoFila}"/>
+                                    <TextBlock Grid.Column="3" Text="1" Style="{StaticResource TextoFila}"/>
+                                    <Border Grid.Column="4" Background="#2E4F41" Style="{StaticResource Etiqueta}">
+                                        <TextBlock Text="ASIGNADOS" Foreground="#4ADE80" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Editar rol"><mat:PackIcon Kind="PencilOutline" Width="16" Height="16"/></Button>
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Eliminar rol"><mat:PackIcon Kind="TrashCanOutline" Width="16" Height="16"/></Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Border BorderBrush="#3B455D" BorderThickness="0,0,0,1">
+                                <Grid Height="54" Margin="12,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.1*"/>
+                                        <ColumnDefinition Width="2.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="MODERADOR" Style="{StaticResource TextoFila}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="1" Text="Moderador de comentarios y fotos" Style="{StaticResource TextoFila}" Foreground="#E2E8F0"/>
+                                    <TextBlock Grid.Column="2" Text="1" Style="{StaticResource TextoFila}"/>
+                                    <TextBlock Grid.Column="3" Text="1" Style="{StaticResource TextoFila}"/>
+                                    <Border Grid.Column="4" Background="#2E4F41" Style="{StaticResource Etiqueta}">
+                                        <TextBlock Text="ASIGNADOS" Foreground="#4ADE80" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Editar rol"><mat:PackIcon Kind="PencilOutline" Width="16" Height="16"/></Button>
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Eliminar rol"><mat:PackIcon Kind="TrashCanOutline" Width="16" Height="16"/></Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            <Border BorderBrush="#3B455D" BorderThickness="0,0,0,1">
+                                <Grid Height="54" Margin="12,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.1*"/>
+                                        <ColumnDefinition Width="2.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                        <ColumnDefinition Width="1.2*"/>
+                                        <ColumnDefinition Width="0.8*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="SUPERADMIN" Style="{StaticResource TextoFila}" FontWeight="SemiBold"/>
+                                    <TextBlock Grid.Column="1" Text="Superadministrador global" Style="{StaticResource TextoFila}" Foreground="#E2E8F0"/>
+                                    <TextBlock Grid.Column="2" Text="0" Style="{StaticResource TextoFila}"/>
+                                    <TextBlock Grid.Column="3" Text="0" Style="{StaticResource TextoFila}"/>
+                                    <Border Grid.Column="4" Background="#473724" Style="{StaticResource Etiqueta}">
+                                        <TextBlock Text="SIN PERMISOS" Foreground="#F5A623" FontSize="10" FontWeight="Bold"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="5" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Editar rol"><mat:PackIcon Kind="PencilOutline" Width="16" Height="16"/></Button>
+                                        <Button Style="{StaticResource BotonAccion}" ToolTip="Eliminar rol"><mat:PackIcon Kind="TrashCanOutline" Width="16" Height="16"/></Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+
+                            </StackPanel>
+                        </ScrollViewer>
+
+                        <!-- 5. PAGINACIÓN -->
+                        <DockPanel Grid.Row="5" LastChildFill="False" Margin="12,12,12,0">
+                            <TextBlock Text="Mostrando 1-7 de 15 roles" Style="{StaticResource TextoSuave}" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+                            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                                <Button Content="&lt; Anterior" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#94A3B8" FontSize="12" Height="28" Padding="8,0"/>
+                                <Border Background="#475569" CornerRadius="6" Width="26" Height="26" Margin="4,0">
+                                    <TextBlock Text="1" Foreground="White" FontSize="12" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <Button Content="2" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#CBD5E1" FontSize="12" Width="26" Height="28" Padding="0"/>
+                                <Button Content="3" Style="{StaticResource MaterialDesignFlatButton}" Foreground="#CBD5E1" FontSize="12" Width="26" Height="28" Padding="0"/>
+                                <Button Content="Siguiente &gt;" Style="{StaticResource MaterialDesignFlatButton}" Foreground="White" FontSize="12" Height="28" Padding="8,0"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Grid>
+                </Border>
+
+                <!-- ================= BLOQUE DERECHO ================= -->
+                <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- PERMISOS DEL ROL SELECCIONADO -->
+                    <Border Grid.Row="0" Style="{StaticResource Panel}" Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="PERMISOS DEL ROL" Style="{StaticResource TituloPanel}"/>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <Border Width="50" Height="50" CornerRadius="25" Background="#4A3238" Margin="0,0,12,0">
+                                    <mat:PackIcon Kind="ShieldAccount" Width="24" Height="24" Foreground="#E86A5A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Border>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="txtRolNombre" Text="ADMIN" Foreground="White" FontSize="17" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtRolDescripcion" Text="Administrador del sistema" Style="{StaticResource TextoSuave}"/>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <Border Height="1" Background="#3B455D" Margin="0,0,0,10"/>
+
+                            <UniformGrid Columns="2">
+                                <CheckBox x:Name="chkCrearUsuarios" Content="Crear usuarios" Style="{StaticResource CasillaPermiso}" IsChecked="True"/>
+                                <CheckBox x:Name="chkEditarUsuarios" Content="Editar usuarios" Style="{StaticResource CasillaPermiso}" IsChecked="True"/>
+                                <CheckBox x:Name="chkEliminarUsuarios" Content="Eliminar usuarios" Style="{StaticResource CasillaPermiso}" IsChecked="True"/>
+                                <CheckBox x:Name="chkGestionRoles" Content="Gestión de roles" Style="{StaticResource CasillaPermiso}" IsChecked="True"/>
+                                <CheckBox x:Name="chkCrearHabitacion" Content="Crear habitación" Style="{StaticResource CasillaPermiso}"/>
+                                <CheckBox x:Name="chkEditarHabitacion" Content="Editar habitación" Style="{StaticResource CasillaPermiso}"/>
+                                <CheckBox x:Name="chkBorrarHabitacion" Content="Borrar habitación" Style="{StaticResource CasillaPermiso}"/>
+                                <CheckBox x:Name="chkVerReservas" Content="Ver reservas" Style="{StaticResource CasillaPermiso}"/>
+                                <CheckBox x:Name="chkGestionarReservas" Content="Gestionar reservas" Style="{StaticResource CasillaPermiso}"/>
+                                <CheckBox x:Name="chkModerarComentarios" Content="Moderar comentarios" Style="{StaticResource CasillaPermiso}"/>
+                                <CheckBox x:Name="chkEnviarMensajes" Content="Enviar mensajes" Style="{StaticResource CasillaPermiso}"/>
+                                <CheckBox x:Name="chkAccesoFinanzas" Content="Acceso a finanzas" Style="{StaticResource CasillaPermiso}"/>
+                                <CheckBox x:Name="chkVerificarPisos" Content="Verificar pisos" Style="{StaticResource CasillaPermiso}"/>
+                                <CheckBox x:Name="chkSoporteTicket" Content="Soporte de tickets" Style="{StaticResource CasillaPermiso}"/>
+                                <CheckBox x:Name="chkExportarDatos" Content="Exportar datos" Style="{StaticResource CasillaPermiso}"/>
+                            </UniformGrid>
+
+                            <UniformGrid Columns="2" Margin="-5,14,-5,0">
+                                <Button x:Name="btnDeshacerCambios" Margin="5,0" Height="36" Padding="8,0" Background="#333E4B" BorderBrush="#475569" Foreground="White"
+                                        mat:ButtonAssist.CornerRadius="8" Cursor="Hand">
+                                    <TextBlock Text="Deshacer cambios" FontSize="12" FontWeight="SemiBold"/>
+                                </Button>
+                                <Button x:Name="btnGuardarPermisos" Margin="5,0" Height="36" Padding="8,0" Background="#C52233" BorderBrush="Transparent" Foreground="White"
+                                        mat:ButtonAssist.CornerRadius="8" Cursor="Hand">
+                                    <TextBlock Text="Guardar permisos" FontSize="12" FontWeight="SemiBold"/>
+                                </Button>
+                            </UniformGrid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- PERMISOS POR ROL -->
+                    <Border Grid.Row="1" Style="{StaticResource Panel}">
+                        <StackPanel>
+                            <TextBlock Text="PERMISOS POR ROL" Style="{StaticResource TituloPanel}"/>
+                                <DockPanel Margin="0,0,0,5">
+                                    <TextBlock Text="ADMIN" Style="{StaticResource TextoBarra}" DockPanel.Dock="Left"/>
+                                    <TextBlock Text="4 de 15" Style="{StaticResource TextoBarra}" HorizontalAlignment="Right"/>
+                                </DockPanel>
+                                <ProgressBar Value="27" Height="7" Foreground="#E86A5A" Background="#3D2E35" BorderThickness="0" Margin="0,0,0,12"/>
+
+                                <DockPanel Margin="0,0,0,5">
+                                    <TextBlock Text="PROPIETARIO" Style="{StaticResource TextoBarra}" DockPanel.Dock="Left"/>
+                                    <TextBlock Text="4 de 15" Style="{StaticResource TextoBarra}" HorizontalAlignment="Right"/>
+                                </DockPanel>
+                                <ProgressBar Value="27" Height="7" Foreground="#38BDF8" Background="#22384D" BorderThickness="0" Margin="0,0,0,12"/>
+
+                                <DockPanel Margin="0,0,0,5">
+                                    <TextBlock Text="INQUILINO" Style="{StaticResource TextoBarra}" DockPanel.Dock="Left"/>
+                                    <TextBlock Text="2 de 15" Style="{StaticResource TextoBarra}" HorizontalAlignment="Right"/>
+                                </DockPanel>
+                                <ProgressBar Value="13" Height="7" Foreground="#34C769" Background="#233B32" BorderThickness="0" Margin="0,0,0,12"/>
+
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>
