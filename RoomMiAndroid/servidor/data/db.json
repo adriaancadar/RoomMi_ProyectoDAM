@@ -1,0 +1,124 @@
+{
+  "usuarios": [
+    {
+      "id": "1",
+      "nombre": "Enrique Soriano",
+      "email": "enrique.soriano@email.com",
+      "contrasena": "1234",
+      "puntuacion": 5,
+      "rol": "ADMIN"
+    },
+    {
+      "id": "2",
+      "nombre": "Adrián López",
+      "email": "adrian.lopez@email.com",
+      "contrasena": "1234",
+      "puntuacion": 5,
+      "rol": "PROPIETARIO"
+    },
+    {
+      "id": "3",
+      "nombre": "María García",
+      "email": "maria.garcia@email.com",
+      "contrasena": "1234",
+      "puntuacion": 4,
+      "rol": "INQUILINO"
+    },
+    {
+      "id": "4",
+      "nombre": "Carlos Martínez",
+      "email": "carlos.martinez@email.com",
+      "contrasena": "1234",
+      "puntuacion": 4,
+      "rol": "INQUILINO"
+    },
+    {
+      "id": "5",
+      "nombre": "Laura Gómez",
+      "email": "laura.gomez@email.com",
+      "contrasena": "1234",
+      "puntuacion": 5,
+      "rol": "PROPIETARIO"
+    },
+    {
+      "id": "6",
+      "nombre": "David Fernández",
+      "email": "david.fernandez@email.com",
+      "contrasena": "1234",
+      "puntuacion": 3,
+      "rol": "INQUILINO"
+    },
+    {
+      "id": "7",
+      "nombre": "Ana Rodríguez",
+      "email": "ana.rodriguez@email.com",
+      "contrasena": "1234",
+      "puntuacion": 5,
+      "rol": "PROPIETARIO"
+    },
+    {
+      "id": "8",
+      "nombre": "Javier Sánchez",
+      "email": "javier.sanchez@email.com",
+      "contrasena": "1234",
+      "puntuacion": 4,
+      "rol": "INQUILINO"
+    },
+    {
+      "id": "9",
+      "nombre": "Elena Romero",
+      "email": "elena.romero@email.com",
+      "contrasena": "1234",
+      "puntuacion": 5,
+      "rol": "GESTION"
+    },
+    {
+      "id": "10",
+      "nombre": "Pablo Navarro",
+      "email": "pablo.navarro@email.com",
+      "contrasena": "1234",
+      "puntuacion": 2,
+      "rol": "INQUILINO"
+    },
+    {
+      "id": "11",
+      "nombre": "Carmen Ruiz",
+      "email": "carmen.ruiz@email.com",
+      "contrasena": "1234",
+      "puntuacion": 5,
+      "rol": "PROPIETARIO"
+    },
+    {
+      "id": "12",
+      "nombre": "Sergio Torres",
+      "email": "sergio.torres@email.com",
+      "contrasena": "1234",
+      "puntuacion": 4,
+      "rol": "SOPORTE"
+    },
+    {
+      "id": "13",
+      "nombre": "Lucía Díaz",
+      "email": "lucia.diaz@email.com",
+      "contrasena": "1234",
+      "puntuacion": 5,
+      "rol": "MODERADOR"
+    },
+    {
+      "id": "14",
+      "nombre": "Jorge Moreno",
+      "email": "jorge.moreno@email.com",
+      "contrasena": "1234",
+      "puntuacion": 3,
+      "rol": "INQUILINO"
+    },
+    {
+      "id": "15",
+      "nombre": "Marta Muñoz",
+      "email": "marta.munoz@email.com",
+      "contrasena": "1234",
+      "puntuacion": 5,
+      "rol": "PROPIETARIO"
+    }
+  ]
+}

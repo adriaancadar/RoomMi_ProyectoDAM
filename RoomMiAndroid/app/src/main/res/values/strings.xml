@@ -1,0 +1,52 @@
+<resources>
+    <string name="app_name">Proyecto_Intermodular</string>
+
+    <!-- Pantalla de Login -->
+    <string name="Pantalla_Login">Iniciar sesión</string>
+    <string name="login_bienvenido">BIENVENIDO A</string>
+    <string name="login_nombre_app" translatable="false">RoomMi</string>
+    <string name="login_logo">Logo de RoomMi</string>
+    <string name="login_descripcion">Para entrar en la aplicación introduce tu correo y contraseña. Puedes cambiar la contraseña si no la recuerdas.</string>
+    <string name="login_email">Correo electrónico</string>
+    <string name="login_password">Contraseña</string>
+    <string name="login_boton">LOGIN</string>
+    <string name="login_sin_cuenta">¿No tienes cuenta?</string>
+    <string name="login_recuperar_password">Recuperar contraseña</string>
+
+    <!-- Pantalla de Registro -->
+    <string name="Pantalla_Registro">Registro</string>
+    <string name="registro_titulo">CREA TU CUENTA EN</string>
+    <string name="registro_descripcion">Regístrate para buscar y reservar habitaciones a buen precio.</string>
+    <string name="registro_nombre">Nombre completo</string>
+    <string name="registro_repetir_password">Repetir contraseña</string>
+    <string name="registro_boton">REGISTRARSE</string>
+    <string name="registro_ya_tengo_cuenta">¿Ya tienes cuenta? Inicia sesión</string>
+
+    <!-- Pantalla de Recuperar contraseña -->
+    <string name="Pantalla_RecuperarPassword">Recuperar contraseña</string>
+    <string name="recuperar_titulo">¿OLVIDASTE TU CONTRASEÑA?</string>
+    <string name="recuperar_descripcion">Introduce el correo electrónico asociado a tu cuenta y te enviaremos un enlace para restablecer tu contraseña.</string>
+    <string name="recuperar_boton">RESTABLECER CONTRASEÑA</string>
+    <string name="recuperar_no_recibido">¿No has recibido ningún correo?</string>
+    <string name="recuperar_reenviar">Reenviar</string>
+    <string name="recuperar_volver_login">Volver a iniciar sesión</string>
+
+    <!-- Pantalla de Inicio (provisional) -->
+    <string name="Pantalla_Inicio">Inicio</string>
+    <string name="inicio_hola">HOLA, %1$s</string>
+    <string name="inicio_descripcion">Has iniciado sesión correctamente. Aquí irán las habitaciones disponibles.</string>
+    <string name="inicio_cerrar_sesion">CERRAR SESIÓN</string>
+
+    <!-- Navegación y mensajes -->
+    <string name="atras">Atrás</string>
+    <string name="cargando">Cargando…</string>
+    <string name="recuperar_enviado">Te hemos enviado un enlace a tu correo para restablecer la contraseña.</string>
+    <string name="error_campos_vacios">Rellena todos los campos.</string>
+    <string name="error_login_incorrecto">Correo o contraseña incorrectos.</string>
+    <string name="error_conexion">No se puede conectar con el servidor. ¿Has arrancado json-server?</string>
+    <string name="error_email_no_valido">El correo electrónico no es válido.</string>
+    <string name="error_password_corta">La contraseña debe tener al menos 4 caracteres.</string>
+    <string name="error_password_distinta">Las contraseñas no coinciden.</string>
+    <string name="error_email_existe">Ya existe una cuenta con ese correo.</string>
+    <string name="error_email_no_existe">No hay ninguna cuenta con ese correo.</string>
+</resources>
